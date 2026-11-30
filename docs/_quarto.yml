@@ -27,10 +27,10 @@ website:
   repo-url: https://github.com/mcanouil/quarto-invoice
   open-graph:
     image: assets/social/og-image.png
-    image-alt: "The quarto-invoice social card: the extension name and the \"format\" badge over the line \"Generate professional PDF invoices with Typst\", beside a dark code window showing invoice.qmd."
+    image-alt: "Social card for quarto-invoice: the name over the line 'Render invoices to PDF with Typst and compute the totals from the line items.', with the type format and typst under a thin line."
   twitter-card:
     image: assets/social/og-image.png
-    image-alt: "The quarto-invoice social card: the extension name and the \"format\" badge over the line \"Generate professional PDF invoices with Typst\", beside a dark code window showing invoice.qmd."
+    image-alt: "Social card for quarto-invoice: the name over the line 'Render invoices to PDF with Typst and compute the totals from the line items.', with the type format and typst under a thin line."
   # The Quarto project root is docs/, so the edit and issue links need the
   # subdirectory; without it they point at the repository root and 404.
   repo-subdir: docs
