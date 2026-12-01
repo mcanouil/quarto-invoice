@@ -6,22 +6,54 @@ authors:
   - name: "Mickaël CANOUIL, _Ph.D._"
     orcid: "0000-0002-3396-4549"
     url: "https://mickael.canouil.fr"
+page-layout: full
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-An invoice is arithmetic and layout: line items, a VAT rate per line, a subtotal, a total, and a page that has to look like a document rather than a spreadsheet.
+::: {.atelier-landing}
 
-`invoice` takes the line items as front matter and does the rest.
-The totals table is computed from the quantities, unit prices, and VAT rates, and the page is laid out through Typst.
+::: {.atelier-hero .centred}
 
-[See one rendered by this site](preview.pdf).
+::: {.atelier-hero-text}
 
-![](preview.pdf){.embed-art loading="lazy" title="An invoice rendered by the format"}
+[Quarto format]{.atelier-eyebrow}
 
-## Starting an invoice
+# Invoice
 
-```bash
+[An invoice format for Quarto.]{.atelier-lead}
+
+::: {.atelier-actions}
+
+[Get started](#quick-start){.btn .btn-primary .btn-lg}
+[See the examples](examples.qmd){.btn .btn-outline-primary .btn-lg}
+
+:::
+
+::: {.panel-tabset}
+
+## Terminal
+
+To start a new invoice:
+
+```{.bash filename="Terminal"}
 quarto use template {{< var extension.reference >}}
 ```
+
+To add it to a document you already have:
+
+```{.bash filename="Terminal"}
+quarto add {{< var extension.reference >}}
+```
+
+This will install the extension under the `_extensions` subdirectory.
+If you are using version control, you will want to check in this directory.
+
+## Quarto Wizard
+
+Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wizard).
+To start a new invoice:
 
 ::: {.btn-group role="group" aria-label="Quarto Wizard installer options"}
 
@@ -31,14 +63,7 @@ quarto use template {{< var extension.reference >}}
 
 :::
 
-## Adding it to a document you already have
-
-```bash
-quarto add {{< var extension.reference >}}
-```
-
-This will install the extension under the `_extensions` subdirectory.
-If you are using version control, you will want to check in this directory.
+To add it to a document you already have:
 
 ::: {.btn-group role="group" aria-label="Quarto Wizard installer options"}
 
@@ -47,6 +72,23 @@ If you are using version control, you will want to check in this directory.
 [VSCodium](vscodium://mcanouil.quarto-wizard/install?repo={{< var extension.wizard-reference >}}){.btn .btn-outline-primary title="Install {{< var extension.reference >}} in VSCodium using the Quarto Wizard extension."}
 
 :::
+
+:::
+
+:::
+
+:::
+
+:::
+
+An invoice is arithmetic and layout: line items, a VAT rate per line, a subtotal, a total, and a page that has to look like a document rather than a spreadsheet.
+
+`invoice` takes the line items as front matter and does the rest.
+The totals table is computed from the quantities, unit prices, and VAT rates, and the page is laid out through Typst.
+
+[See one rendered by this site](preview.pdf).
+
+![](preview.pdf){.embed-art loading="lazy" title="An invoice rendered by the format"}
 
 ## Quick start
 
