@@ -70,7 +70,7 @@
     cells.push(body)
     cells.push(quantity-display)
     cells.push(format-money(unit-price))
-    cells.push(str(int(vat-rate)) + " %")
+    cells.push(fill(labels.percent, (value: str(int(vat-rate)))))
     cells.push(format-money(line-excl))
   }
 

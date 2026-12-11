@@ -94,6 +94,11 @@ $endif$
     months: [`$quarto.language.invoice-months$`].text,
     date: [`$quarto.language.invoice-date$`].text,
     ordinals: [`$quarto.language.invoice-ordinals$`].text,
+    bic: [`$quarto.language.invoice-bic$`].text,
+    iban: [`$quarto.language.invoice-iban$`].text,
+    field: [`$quarto.language.invoice-field$`].text,
+    percent: [`$quarto.language.invoice-percent$`].text,
+    date-short: [`$quarto.language.invoice-date-short$`].text,
   ),
 $if(lang)$
   lang: "$lang$",

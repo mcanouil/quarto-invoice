@@ -19,3 +19,8 @@ invoice-terms: "{sender} sent you this invoice on {date}. The invoice must be pa
 invoice-months: "January, February, March, April, May, June, July, August, September, October, November, December"
 invoice-date: "the {day}{ordinal} of {month}, {year}"
 invoice-ordinals: "st, nd, rd, th, th, th, th, th, th, th, th, th, th, th, th, th, th, th, th, th, st, nd, rd, th, th, th, th, th, th, th, st"
+invoice-bic: "BIC"
+invoice-iban: "IBAN"
+invoice-field: "{label}: {value}"
+invoice-percent: "{value}%"
+invoice-date-short: "{day} {month} {year}"
