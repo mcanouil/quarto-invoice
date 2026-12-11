@@ -8,6 +8,7 @@ contributes:
       syntax-highlighting: idiomatic
       template: template.typ
       template-partials:
+        - typst-utils.typ
         - typst-template.typ
         - typst-show.typ
         - typst-currency.typ

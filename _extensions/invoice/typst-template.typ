@@ -9,7 +9,7 @@
 
 #let split-list(value) = value.split(",").map(str.trim)
 
-#let format-date(date, labels, pattern: none) = {
+#let format-date(date, labels, pattern) = {
   let day = date.day()
   let ordinals = split-list(labels.ordinals)
   let ordinal = ordinals.at(calc.min(day, ordinals.len()) - 1)
@@ -17,7 +17,7 @@
   if months.len() != 12 {
     panic("Language key 'invoice-months' must list 12 month names separated by commas, found " + str(months.len()) + ": '" + labels.months + "'.")
   }
-  fill(if pattern == none { labels.date } else { pattern }, (
+  fill(pattern, (
     day: str(day),
     ordinal: if ordinal == "" { [] } else { super(ordinal) },
     month: months.at(date.month() - 1),
@@ -71,6 +71,8 @@
       it.body
     }
   }
+
+  let field(label, value) = fill(labels.field, (label: label, value: value))
 
   let issued = parse-date(invoice.at("issued"))
   let due = parse-date(invoice.at("due"))
@@ -167,14 +169,14 @@
     columns: (50%, 50%),
     align(left, {
       if "registration" in sender and sender != none and sender.at("registration") != "" {
-        fill(labels.field, (label: labels.registration, value: sender.at("registration").replace("\\", "")))
+        field(labels.registration, sender.at("registration").replace("\\", ""))
         linebreak()
       } else {
         hide("a")
       }
 
       if "vat" in sender and sender != none and sender.at("vat") != "" {
-        fill(labels.field, (label: labels.vat-number, value: sender.at("vat").replace("\\", "")))
+        field(labels.vat-number, sender.at("vat").replace("\\", ""))
       } else {
         hide("a")
       }
@@ -182,21 +184,21 @@
       v(fontsize * 1)
 
       if "number" in invoice and invoice != none and invoice.at("number") != "" {
-        fill(labels.field, (label: labels.number, value: invoice.at("number").replace("\\", "")))
+        field(labels.number, invoice.at("number").replace("\\", ""))
         linebreak()
       } else {
         hide("a")
       }
 
       if "issued" in invoice and invoice != none {
-        fill(labels.field, (label: labels.issued, value: format-date(issued, labels, pattern: labels.date-short)))
+        field(labels.issued, format-date(issued, labels, labels.date-short))
         linebreak()
       } else {
         hide("a")
       }
 
       if "due" in invoice and invoice != none {
-        fill(labels.field, (label: labels.due, value: format-date(due, labels, pattern: labels.date-short)))
+        field(labels.due, format-date(due, labels, labels.date-short))
       } else {
         hide("a")
       }
@@ -236,11 +238,11 @@
     if "bic" in bank and "iban" in bank and bank != none {
       heading(level: 3, labels.payment-title)
       v(fontsize * 0.5)
-      fill(labels.field, (label: labels.bic, value: bank.at("bic").replace("\\", "")))
+      field(labels.bic, bank.at("bic").replace("\\", ""))
       linebreak()
-      fill(labels.field, (label: labels.iban, value: bank.at("iban").replace("\\", "")))
+      field(labels.iban, bank.at("iban").replace("\\", ""))
       linebreak()
-      fill(labels.field, (label: labels.reference, value: strong(invoice.at("reference").replace("\\", ""))))
+      field(labels.reference, strong(invoice.at("reference").replace("\\", "")))
       linebreak()
       text(luma(100), emph(labels.reference-note))
       linebreak()
@@ -253,7 +255,7 @@
     text(luma(100),
       emph(fill(labels.terms, (
         sender: sender.at("name").replace("\\", ""),
-        date: format-date(issued, labels),
+        date: format-date(issued, labels, labels.date),
         days: count-days(issued, due),
         fee: format-amount(invoice-fee, lang: lang, region: region, decimals: str(invoice-fee).split(".").at(1, default: "").len()),
         penalty: penalty-display,
