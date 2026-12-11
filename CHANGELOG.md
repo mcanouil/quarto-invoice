@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New Features
+
+- feat: Add German and Spanish labels, and use non-breaking spaces in French. The BIC, IBAN, label separator, percent sign and header dates now come from language keys.
+
 ## 2.2.0 (2026-11-17)
 
 ### New Features

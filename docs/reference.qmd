@@ -119,7 +119,7 @@ A code with no symbol is set as the code followed by a space.
 
 The format sets each label and sentence from a Quarto [`language`](https://quarto.org/docs/authoring/language.html) key.
 English is the default.
-The format also includes French translations, which it uses when `lang: fr` is set.
+The format also includes French, German, and Spanish translations, which it uses when `lang` is `fr`, `de`, or `es`.
 Any other `lang` value gives the English text.
 
 To change one string, set its key under your language code:
@@ -133,7 +133,7 @@ language:
     invoice-registration: "SIREN/SIRET"
 ```
 
-The invoice then shows `SIREN/SIRET: 12245/FR12334`.
+The invoice then shows `SIREN/SIRET : 12245/FR12334`, with a non-breaking space before the colon.
 The other French strings do not change.
 
 ::: {.callout-important}
@@ -183,28 +183,39 @@ Quarto also reads one file for each language next to the main file, for example 
 | `invoice-months` | `January, February, ..., December` |
 | `invoice-date` | `the {day}{ordinal} of {month}, {year}` |
 | `invoice-ordinals` | `st, nd, rd, th, ...` |
+| `invoice-bic` | `BIC` |
+| `invoice-iban` | `IBAN` |
+| `invoice-field` | `{label}: {value}` |
+| `invoice-percent` | `{value}%` |
+| `invoice-date-short` | `{day} {month} {year}` |
 
 : The language keys. {.striped .hover tbl-colwidths="[34,66]"}
 
 `invoice-title` is the first word of the PDF title, before the invoice number.
-The English values are in [`_language.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language.yml), and the French values are in [`_language-fr.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language-fr.yml).
-To translate the invoice into another language, for example German:
+The English values are in [`_language.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language.yml).
+The translations are in [`_language-fr.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language-fr.yml), [`_language-de.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language-de.yml), and [`_language-es.yml`](https://github.com/mcanouil/quarto-invoice/blob/main/_extensions/invoice/_language-es.yml).
+To translate the invoice into another language, for example Italian:
 
-1. Create `my-labels.yml` next to your document, with a `de:` line.
+1. Create `my-labels.yml` next to your document, with an `it:` line.
 2. Copy the content of `_language.yml` under that line, indented by two spaces, and translate the values. `_language-fr.yml` shows a finished translation.
-3. Set `lang: de` and `language: my-labels.yml` in your document.
+3. Set `lang: it` and `language: my-labels.yml` in your document.
+
+`invoice-field` sets each label line, such as the invoice number or the IBAN, with the placeholders `{label}` and `{value}`.
+`invoice-percent` sets the VAT rate in the items table, with the placeholder `{value}`.
+The French values put a non-breaking space before the colon and the percent sign, written `\u00A0` in the YAML file.
 
 `invoice-terms` uses these placeholders: `{sender}`, `{date}`, `{days}`, `{fee}`, and `{penalty}`.
 The format replaces each placeholder with its value.
 You can change the order of the placeholders to suit the grammar of your language.
 
-The date of issue in `invoice-terms` comes from three keys:
+The dates come from four keys:
 
 - `invoice-months` gives the twelve month names, separated by commas.
 - `invoice-ordinals` gives the suffix for each day of the month, separated by commas. When the list has fewer than 31 items, the last item applies to the remaining days.
-- `invoice-date` puts the parts together with the placeholders `{day}`, `{ordinal}`, `{month}`, and `{year}`.
+- `invoice-date` puts the parts together for the date of issue in `invoice-terms`, with the placeholders `{day}`, `{ordinal}`, `{month}`, and `{year}`.
+- `invoice-date-short` does the same for the issue and due dates at the top of the invoice.
 
-The French values give `1er janvier 2026`.
+The French values give `1er janvier 2026`, and the German values give `1. Januar 2026`.
 
 An empty value leaves the text empty, except for `invoice-months`, which must always list twelve names.
 For example, `invoice-ordinals: ""` removes the suffix after the day.
