@@ -5,6 +5,17 @@
 // @copyright 2026 Mickaël Canouil
 // @author Mickaël Canouil
 
+#let fill(template, values) = {
+  let out = []
+  let cursor = 0
+  for match in template.matches(regex("\{([a-z]+)\}")) {
+    out += template.slice(cursor, match.start)
+    out += values.at(match.captures.at(0), default: match.text)
+    cursor = match.end
+  }
+  out + template.slice(cursor)
+}
+
 #let _coerce-number(value, default: 0) = {
   if value == none { return default }
   if type(value) == int or type(value) == float { return float(value) }
@@ -70,7 +81,7 @@
     cells.push(body)
     cells.push(quantity-display)
     cells.push(format-money(unit-price))
-    cells.push(str(int(vat-rate)) + " %")
+    cells.push(fill(labels.percent, (value: str(int(vat-rate)))))
     cells.push(format-money(line-excl))
   }
 
