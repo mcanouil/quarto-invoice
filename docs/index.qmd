@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -86,9 +87,24 @@ An invoice is arithmetic and layout: line items, a VAT rate per line, a subtotal
 `invoice` takes the line items as front matter and does the rest.
 The totals table is computed from the quantities, unit prices, and VAT rates, and the page is laid out through Typst.
 
-[See one rendered by this site](preview.pdf).
+## See it in each format
 
-![](preview.pdf){.embed-art loading="lazy" title="An invoice rendered by the format"}
+The same invoice, rendered to PDF with `invoice-typst`, with one tab for each language.
+The labels, the date and number formats, and the registration label follow the language.
+
+::: {.panel-tabset}
+
+## English
+
+![English invoice, page 1](assets/gallery/invoice-typst-en-1.png){group="en" fig-alt="Page 1 of an English invoice: the sender and recipient addresses, the invoice number and dates, a table of two line items with VAT, the totals in pounds, and the bank details." width="910" height="1287" loading="lazy"}
+
+## French
+
+![French invoice, page 1](assets/gallery/invoice-typst-fr-1.png){group="fr" fig-alt="Page 1 of a French invoice: the same layout with French labels, amounts in euros, and the SIREN/SIRET registration label." width="910" height="1287" loading="lazy"}
+
+:::
+
+[Download the full English invoice (PDF)](preview.pdf) or the [French one](preview-fr.pdf).
 
 ## Quick start
 
